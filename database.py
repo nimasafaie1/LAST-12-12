@@ -1367,15 +1367,19 @@ def get_unique_exam_dates(provider, subject, grade):
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
 
+    # Archive bundles have a dedicated customer flow; exclude them from ordinary dates.
+    # COALESCE keeps legacy rows compatible with databases created before the migration.
     if subject is None:
         cursor.execute("""
             SELECT id, exam_date FROM exams
             WHERE provider = ? AND grade = ?
+              AND COALESCE(is_archive, 0) = 0
         """, (provider, grade))
     else:
         cursor.execute("""
             SELECT id, exam_date FROM exams
             WHERE provider = ? AND subject = ? AND grade = ?
+              AND COALESCE(is_archive, 0) = 0
         """, (provider, subject, grade))
     rows = [dict(r) for r in cursor.fetchall()]
     conn.close()

@@ -1,0 +1,31 @@
+# Secrets and local runtime state
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.pkl
+*.pickle
+
+# Decrypted exports and generated reports
+*.xlsx
+*.xls
+*.enc
+*.decrypted
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

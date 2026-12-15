@@ -4806,6 +4806,9 @@ async def admin_receive_question_file(update: Update, context: ContextTypes.DEFA
         return ADMIN_EXAM_QUESTION_FILE
 
     file_name = os.path.basename((document.file_name or "question.pdf").replace("\\", "/")) or "question.pdf"
+    if not file_name.lower().endswith(".pdf"):
+        await update.message.reply_text("❌ فقط فایل PDF دفترچه سؤال پذیرفته می‌شود.")
+        return ADMIN_EXAM_QUESTION_FILE
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         local_path = os.path.join(tmp_dir, file_name)
@@ -4906,6 +4909,9 @@ async def admin_receive_answer_file(update: Update, context: ContextTypes.DEFAUL
         return ADMIN_EXAM_ANSWER_FILE
 
     file_name = os.path.basename((document.file_name or "answer.pdf").replace("\\", "/")) or "answer.pdf"
+    if not file_name.lower().endswith(".pdf"):
+        await update.message.reply_text("❌ فقط فایل PDF پاسخنامه پذیرفته می‌شود.")
+        return ADMIN_EXAM_ANSWER_FILE
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         local_path = os.path.join(tmp_dir, file_name)

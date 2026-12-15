@@ -17,7 +17,11 @@ os.environ.setdefault("CHAPALMA_PERSISTENCE_FILE", str(_project_dir / "test_bot_
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 GROUP_ID = int(os.getenv("GROUP_ID", "0"))
 EXAM_CHANNEL_ID = int(os.getenv("EXAM_CHANNEL_ID", "0"))
-DROP_PENDING_UPDATES = True
+# Preserve updates accumulated while the bot was offline by default.
+# Operators may explicitly opt into dropping them through the environment.
+DROP_PENDING_UPDATES = os.getenv('DROP_PENDING_UPDATES', 'false').strip().lower() in {
+    '1', 'true', 'yes', 'on'
+}
 PERSISTENCE_FILE = os.getenv("CHAPALMA_PERSISTENCE_FILE", str(_project_dir / "test_bot_persistence.pkl"))
 
 def _parse_id_set(env_name: str, default_value: str) -> set[int]:
